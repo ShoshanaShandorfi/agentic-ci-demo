@@ -21,6 +21,7 @@ jobs:
         if: steps.pytest.outcome == 'failure'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY}}
+          GEMINI_MODEL: gemini-flash-latest
         run: python scripts/summarize_failure.py pytest.log
       - name: Fail if tests failed
         if: steps.pytest.outcome == 'failure'
